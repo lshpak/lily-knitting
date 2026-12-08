@@ -1,8 +1,9 @@
 export default function Stats({ projects = [], finished = [], yarns = [] }) {
-  const allProjects = [...projects, ...finished]
+  const completed = finished.filter(p => !p.abandonedAt)
+  const allProjects = [...projects, ...completed]
   const today = new Date().toISOString().split('T')[0]
   const wipCount = projects.filter(p => p.startedAt && p.startedAt <= today).length
-  const finishedCount = finished.length
+  const finishedCount = completed.length
   const todoCount = projects.filter(p => !p.startedAt || p.startedAt > today).length
   const yarnCount = yarns.length
 
@@ -33,7 +34,7 @@ export default function Stats({ projects = [], finished = [], yarns = [] }) {
   const leastYarnProject = leastYarnEntry ? allProjects.find(p => p.id === leastYarnEntry[0]) : null
 
   const typeCounts = {}
-  for (const p of finished) {
+  for (const p of completed) {
     const type = p.type || 'Other'
     typeCounts[type] = (typeCounts[type] || 0) + 1
   }
@@ -150,11 +151,11 @@ export default function Stats({ projects = [], finished = [], yarns = [] }) {
         </div>
       )}
 
-      {finished.length > 0 && (
+      {completed.length > 0 && (
         <div className="stat-section">
           <h3 className="section-label">Recently Finished</h3>
           <div className="items">
-            {finished.slice(0, 5).map(p => (
+            {completed.slice(0, 5).map(p => (
               <div key={p.id} className="item-card">
                 <div className="item-card-info">
                   <h3>{p.name}</h3>
