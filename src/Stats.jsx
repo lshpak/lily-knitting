@@ -1,15 +1,16 @@
 export default function Stats({ projects = [], finished = [], yarns = [] }) {
   const completed = finished.filter(p => !p.abandonedAt)
   const allProjects = [...projects, ...completed]
+  const allWithAbandoned = [...projects, ...finished]
   const today = new Date().toISOString().split('T')[0]
   const wipCount = projects.filter(p => p.startedAt && p.startedAt <= today).length
   const finishedCount = completed.length
   const todoCount = projects.filter(p => !p.startedAt || p.startedAt > today).length
   const yarnCount = yarns.length
 
-  const totalSeconds = allProjects.reduce((sum, p) => sum + (p.totalSeconds || 0), 0)
+  const totalSeconds = allWithAbandoned.reduce((sum, p) => sum + (p.totalSeconds || 0), 0)
 
-  const projectsWithTime = allProjects.filter(p => p.totalSeconds > 0)
+  const projectsWithTime = allWithAbandoned.filter(p => p.totalSeconds > 0)
   const longest = projectsWithTime.length > 0
     ? projectsWithTime.reduce((a, b) => (a.totalSeconds || 0) > (b.totalSeconds || 0) ? a : b)
     : null
