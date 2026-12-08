@@ -142,6 +142,15 @@ export default function App() {
     setActiveId(null)
   }
 
+  function abandonProject(id) {
+    const project = projects.find(p => p.id === id)
+    if (!project) return
+    setFinished([{ ...project, abandonedAt: new Date().toISOString() }, ...finished])
+    setProjects(projects.filter(p => p.id !== id))
+    setYarns(yarns.map(y => y.projectId === id ? { ...y, projectId: null } : y))
+    setActiveId(null)
+  }
+
   function startProject(id, date) {
     setProjects(projects.map(p => p.id === id ? { ...p, startedAt: date } : p))
     setTab('wips')
@@ -202,6 +211,7 @@ export default function App() {
             onUpdate={(updates) => updateProject(activeId, updates)}
             onDelete={() => deleteProject(activeId)}
             onFinish={() => finishProject(activeId)}
+            onAbandon={() => abandonProject(activeId)}
             onBack={() => setActiveId(null)}
             onAddPattern={(pattern) => setPatterns([pattern, ...patterns])}
             onUpdatePattern={(id, updates) => setPatterns(patterns.map(p => p.id === id ? { ...p, ...updates } : p))}
@@ -257,6 +267,7 @@ export default function App() {
             bankPatterns={patterns}
             onUpdate={(updates) => updateProject(activeId, updates)}
             onDelete={() => deleteProject(activeId)}
+            onAbandon={() => abandonProject(activeId)}
             onBack={() => setActiveId(null)}
             onAddPattern={(pattern) => setPatterns([pattern, ...patterns])}
             onUpdatePattern={(id, updates) => setPatterns(patterns.map(p => p.id === id ? { ...p, ...updates } : p))}

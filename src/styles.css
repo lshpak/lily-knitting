@@ -273,6 +273,20 @@ body {
   transform: scale(0.97);
 }
 
+.btn-abandon {
+  background: #f5e6d0;
+  color: #8a6d3b;
+  padding: 12px 24px;
+  font-weight: 600;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.btn-abandon:active {
+  opacity: 0.85;
+  transform: scale(0.97);
+}
+
 /* Input */
 .input {
   width: 100%;
@@ -409,6 +423,15 @@ body {
 .item-card-meta {
   font-size: 13px;
   color: var(--text-light);
+}
+
+.item-card-abandoned {
+  opacity: 0.7;
+}
+
+.abandoned-label {
+  margin-top: 8px;
+  color: #8a6d3b;
 }
 
 .delete-btn {

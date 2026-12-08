@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { getDrivePreviewUrl, pickFromDrive } from './googleDrive'
 import YarnForm from './YarnForm'
 
-export default function ProjectDetail({ project, yarns = [], yarnActions, bankPatterns = [], onUpdate, onDelete, onFinish, onBack, onAddPattern, onUpdatePattern, onLogSession }) {
+export default function ProjectDetail({ project, yarns = [], yarnActions, bankPatterns = [], onUpdate, onDelete, onFinish, onAbandon, onBack, onAddPattern, onUpdatePattern, onLogSession }) {
   const [editing, setEditing] = useState(false)
   const [editName, setEditName] = useState(project.name)
   const [editType, setEditType] = useState(project.type || '')
@@ -794,6 +794,14 @@ export default function ProjectDetail({ project, yarns = [], yarnActions, bankPa
             onClick={() => { if (confirm(`Mark "${project.name}" as finished?`)) onFinish() }}
           >
             Mark as Finished
+          </button>
+        )}
+        {onAbandon && (
+          <button
+            className="btn btn-abandon"
+            onClick={() => { if (confirm(`Abandon "${project.name}"?`)) onAbandon() }}
+          >
+            Abandon Project
           </button>
         )}
         <button
